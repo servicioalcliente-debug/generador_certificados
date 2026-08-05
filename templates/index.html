@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generar Certificado</title>
+    <!-- Usando Bootstrap para diseño simple y moderno -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .card {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="card p-4">
+    <h3 class="text-center mb-4">Generar Documentos</h3>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- Pestañas de Navegación -->
+    <ul class="nav nav-tabs mb-3" id="modoTab" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="auto-tab" data-bs-toggle="tab" data-bs-target="#auto-pane" type="button" role="tab" aria-controls="auto-pane" aria-selected="true">Automático</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="manual-tab" data-bs-toggle="tab" data-bs-target="#manual-pane" type="button" role="tab" aria-controls="manual-pane" aria-selected="false">Manual</button>
+      </li>
+    </ul>
+
+    <!-- Contenido de las Pestañas -->
+    <div class="tab-content" id="modoTabContent">
+      
+      <!-- Pestaña Automático -->
+      <div class="tab-pane fade show active" id="auto-pane" role="tabpanel" aria-labelledby="auto-tab" tabindex="0">
+        <form method="POST" action="/">
+            <input type="hidden" name="modo" value="automatico">
+            
+            <div class="mb-3">
+                <label for="tipo_documento_auto" class="form-label">Tipo de Documento</label>
+                <select class="form-select" id="tipo_documento_auto" name="tipo_documento" required>
+                    <option value="certificado" selected>Certificado</option>
+                    <option value="acta">Acta de Certificado</option>
+                </select>
+            </div>
+            
+            <div class="mb-3">
+                <label for="cedula_auto" class="form-label">Número de Cédula</label>
+                <input type="text" class="form-control" id="cedula_auto" name="cedula" required>
+            </div>
+            
+            <div class="mb-3">
+                <label for="curso_auto" class="form-label">Seleccione el Curso</label>
+                <select class="form-select" id="curso_auto" name="curso" required>
+                    <option value="" disabled selected>Elige un curso...</option>
+                    <option value="20">Curso 20 Horas</option>
+                    <option value="50">Curso 50 Horas</option>
+                </select>
+            </div>
+            
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary">Generar Automáticamente</button>
+            </div>
+        </form>
+      </div>
+
+      <!-- Pestaña Manual -->
+      <div class="tab-pane fade" id="manual-pane" role="tabpanel" aria-labelledby="manual-tab" tabindex="0">
+        <form method="POST" action="/">
+            <input type="hidden" name="modo" value="manual">
+            
+            <div class="mb-3">
+                <label for="tipo_documento_manual" class="form-label">Tipo de Documento</label>
+                <select class="form-select" id="tipo_documento_manual" name="tipo_documento" required>
+                    <option value="certificado" selected>Certificado</option>
+                    <option value="acta">Acta de Certificado</option>
+                </select>
+            </div>
+            
+            <div class="mb-3">
+                <label for="cedula_manual" class="form-label">Número de Cédula</label>
+                <input type="text" class="form-control" id="cedula_manual" name="cedula" required>
+            </div>
+            
+            <div class="mb-3">
+                <label for="nombre_manual" class="form-label">Nombre Completo</label>
+                <input type="text" class="form-control" id="nombre_manual" name="nombre" required>
+            </div>
+            
+            <div class="mb-3">
+                <label for="fecha_manual" class="form-label">Fecha Fin (Ej. 10/10/2025)</label>
+                <input type="text" class="form-control" id="fecha_manual" name="fecha">
+            </div>
+            
+            <div class="mb-3">
+                <label for="curso_manual" class="form-label">Seleccione el Curso</label>
+                <select class="form-select" id="curso_manual" name="curso" required>
+                    <option value="" disabled selected>Elige un curso...</option>
+                    <option value="20">Curso 20 Horas</option>
+                    <option value="50">Curso 50 Horas</option>
+                </select>
+            </div>
+            
+            <div class="d-grid">
+                <button type="submit" class="btn btn-secondary">Generar Manualmente</button>
+            </div>
+        </form>
+      </div>
+      
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
